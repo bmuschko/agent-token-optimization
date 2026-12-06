@@ -94,7 +94,7 @@ The second look is the per-agent view from Exercise 2: `ccwhy session "$id"` on 
    git checkout -- src/orderly/ingest
    ```
 
-4. **The lean run: trim the rules file, same prompt.** `CLAUDE.md` in this repo is deliberately overgrown. Cut it to what this task needs: where the source and tests live, how to run them, the rule that `make test` must stay green. Do not commit it; `git checkout CLAUDE.md` restores it whenever you want.
+4. **The lean run: trim the rules file, same prompt.** `CLAUDE.md` in this repo is deliberately overgrown. Cut it to what this task needs: where the source and tests live, how to run them, the rule that `make test` must stay green. Do not commit it; `git checkout CLAUDE.md` restores it whenever you want. A trimmed example is in [solution/CLAUDE.lean.md](solution/CLAUDE.lean.md).
 
    New id, fresh session, and the prompt from step 3 word for word. Verify, run `/context` and note the Memory files figure again, `/exit`, read the row, and note it as the **lean run**.
 
