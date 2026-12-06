@@ -14,7 +14,8 @@ Remove whatever Exercise 5 left behind, so the test log arrives unfiltered and c
 
 ```bash
 rm -f .claude/settings.local.json     # the hook
-git checkout -- CLAUDE.md             # the rules line; or AGENTS.md, .github/copilot-instructions.md
+rm -f AGENTS.md                       # the rules line
+git checkout -- CLAUDE.md             # the rules line, Claude Code fallback
 ```
 
 Cursor users: the proxy cannot see your requests, which go through Cursor's servers. Pair with a neighbour on a CLI agent for this one; the reading is theirs, the comparison is yours.

@@ -96,21 +96,22 @@ The instrument is the context view you used in Exercise 2: `/context` in Claude 
 
    It must list the hook under `PreToolUse`. Then `/context`, the same prompt as step 1 word for word, `/context`, `/exit`.
 
-   **Any agent: the rules line.** Append one line to the rules file your agent reads:
+   **Codex, Cursor, Copilot: the rules line.** Append one line to `AGENTS.md`, which all three read:
 
    ```bash
-   printf '\n- When running tests, pipe the output through `grep -E "^(FAILED|ERROR)|passed|failed"` and report only that.\n' >> CLAUDE.md
+   printf '\n- When running tests, pipe the output through `grep -E "^(FAILED|ERROR)|passed|failed"` and report only that.\n' >> AGENTS.md
    ```
 
-   Claude Code reads `CLAUDE.md`; Codex reads `AGENTS.md`; Cursor reads `AGENTS.md` or a file under `.cursor/rules/`; Copilot reads `.github/copilot-instructions.md` or `AGENTS.md`. Fresh session, `/context`, the same prompt as step 1, `/context`, `/exit`. Check the transcript: did the agent actually pipe the command?
+   Claude Code does not read `AGENTS.md`; if you cannot use the hook, append the same line to `CLAUDE.md` instead. Fresh session, `/context`, the same prompt as step 1, `/context`, `/exit`. Check the transcript: did the agent actually pipe the command?
 
    Either way, write the delta down as **cut 1**, with the agent's answer.
 
 3. **Cut 2, by hand.** Take the automation out first:
 
    ```bash
-   rm .claude/settings.local.json       # the hook
-   git checkout -- CLAUDE.md            # the rules line; or AGENTS.md, .github/copilot-instructions.md
+   rm -f .claude/settings.local.json    # the hook
+   rm -f AGENTS.md                      # the rules line
+   git checkout -- CLAUDE.md            # the rules line, Claude Code fallback
    ```
 
    Fresh session, `/context`, then ask for the filtering in the prompt itself:
