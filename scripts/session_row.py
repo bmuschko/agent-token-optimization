@@ -40,6 +40,8 @@ def print_row(session_id, row):
 
 def main():
     """Print the matching session, or every session when no id is given."""
+    if sys.stdin.isatty():
+        sys.exit("pipe tokscale's JSON into this script, see the usage in its docstring")
     report = json.load(sys.stdin)
     if "session" not in report.get("groupBy", ""):
         sys.exit("run tokscale with --group-by client,session,model")
