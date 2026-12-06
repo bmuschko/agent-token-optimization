@@ -53,6 +53,7 @@ The instrument is the context view you used in Exercise 2: `/context` in Claude 
 
    ```bash
    mkdir -p ~/.claude/hooks .claude
+
    cat > ~/.claude/hooks/filter-test-output.sh <<'EOF'
    #!/bin/bash
    input=$(cat)
@@ -68,7 +69,9 @@ The instrument is the context view you used in Exercise 2: `/context` in Claude 
      echo "{}"
    fi
    EOF
+
    chmod +x ~/.claude/hooks/filter-test-output.sh
+
    cat > .claude/settings.local.json <<'EOF'
    {
      "hooks": {
