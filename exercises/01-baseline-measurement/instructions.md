@@ -111,7 +111,7 @@ Run every command from the repository root: the tests need the Makefile there, t
 
    Note the five numbers as your T1 baseline, with the model, your attempts and whether the tests passed.
 
-   **Codex CLI, Copilot CLI, Gemini CLI, Copilot in VS Code.** Run the snapshot command from step 2 again. The row that was not there before is your session. A VS Code row shows zero in both cache columns; that is the log, not your usage.
+   **Codex CLI, Copilot CLI, Gemini CLI, Copilot in VS Code.** Run the snapshot command from step 2 again. The row that was not there before is your session. For the cache split, pass its session id, or its first few characters, to the helper as in the Claude Code step. A VS Code row shows zero in both cache columns; that is the log, not your usage.
 
    **Cursor.** Sync and print today's total again, and subtract the before snapshot column by column. Cursor's API can lag by a few minutes; if the total has not moved, sync once more before you conclude the task was free.
 
